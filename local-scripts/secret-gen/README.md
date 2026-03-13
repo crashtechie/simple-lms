@@ -66,6 +66,12 @@ The script generates the following secrets:
 - **Algorithm:** 64 characters, alphanumeric only (a-z, A-Z, 0-9)
 - **Used for:** Signing and verifying JWT authentication tokens
 
+### POSTGRES_PASSWORD
+- **Purpose:** PostgreSQL database authentication
+- **Algorithm:** 32 characters, alphanumeric only (a-z, A-Z, 0-9)
+- **Used for:** Database connection authentication
+- **Note:** Alphanumeric only to avoid URL encoding issues
+
 ## How It Works
 
 1. **Reads existing .env file** (or uses .env.example as template)
@@ -139,11 +145,61 @@ SECURITY NOTICE:
 
 ```
 local-scripts/secret-gen/
-├── README.md                 # This file
-├── generate_secrets.py       # Main secret generator
-├── validate_secrets.py       # Secret validation script
-└── requirements.txt          # Python dependencies
+├── README.md                      # This file
+├── generate_secrets.py            # Main secret generator (all secrets)
+├── generate_django_secret.py      # Individual: Django secret key
+├── generate_jwt_secret.py         # Individual: JWT secret key
+├── generate_postgres_password.py  # Individual: PostgreSQL password
+├── generate_encryption_key.py     # Individual: Encryption key
+├── validate_secrets.py            # Secret validation script
+└── requirements.txt               # Python dependencies
 ```
+
+## Individual Secret Generators
+
+For specific use cases, you can generate individual secrets. All scripts write directly to `.env` file without exposing secrets to console.
+
+### Django Secret Key
+
+```bash
+python3 local-scripts/secret-gen/generate_django_secret.py
+
+# Force regenerate existing secret
+python3 local-scripts/secret-gen/generate_django_secret.py --force
+```
+
+### JWT Secret Key
+
+```bash
+python3 local-scripts/secret-gen/generate_jwt_secret.py
+
+# Force regenerate existing secret
+python3 local-scripts/secret-gen/generate_jwt_secret.py --force
+```
+
+### PostgreSQL Password
+
+```bash
+# Default: 32 characters
+python3 local-scripts/secret-gen/generate_postgres_password.py
+
+# Custom length (16-128 characters)
+python3 local-scripts/secret-gen/generate_postgres_password.py --length 64
+
+# Force regenerate existing password
+python3 local-scripts/secret-gen/generate_postgres_password.py --force
+```
+
+### Encryption Key
+
+```bash
+python3 local-scripts/secret-gen/generate_encryption_key.py
+
+# Force regenerate existing key
+python3 local-scripts/secret-gen/generate_encryption_key.py --force
+```
+
+**Security Note:** Individual generators write directly to `.env` file and never print secrets to console. They will skip generation if a secret already exists (use `--force` to override).
 
 ## Validation
 

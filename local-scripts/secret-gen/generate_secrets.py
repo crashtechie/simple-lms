@@ -226,6 +226,10 @@ class SecretGenerator:
                 'generator': self.generate_jwt_secret_key,
                 'description': 'JWT signing key'
             },
+            'POSTGRES_PASSWORD': {
+                'generator': self.generate_database_password,
+                'description': 'PostgreSQL database password'
+            },
         }
         
         # Generate secrets

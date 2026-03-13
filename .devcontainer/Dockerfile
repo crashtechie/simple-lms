@@ -57,13 +57,12 @@ RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get clean -y \
     && rm -rf /var/lib/apt/lists/*
 
-# Install global Node packages (one at a time for better error handling)
-##RUN npm install -g yarn && \
-##    npm install -g typescript && \
-##    npm install -g eslint && \
-##    npm install -g prettier && \
-##    npm install -g @commitlint/cli && \
-##    npm install -g @commitlint/config-conventional
+# Install global Node packages (skip yarn as it's already installed in base image)
+RUN npm install -g typescript && \
+    npm install -g eslint && \
+    npm install -g prettier && \
+    npm install -g @commitlint/cli && \
+    npm install -g @commitlint/config-conventional
 
 # Install Python development tools
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel

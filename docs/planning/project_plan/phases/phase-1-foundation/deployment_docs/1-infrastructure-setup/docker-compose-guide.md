@@ -31,8 +31,6 @@ This guide provides detailed documentation of the Docker Compose configuration f
 ## Complete docker-compose.yml
 
 ```yaml
-version: '3.8'
-
 services:
   # PostgreSQL Database
   postgres:
