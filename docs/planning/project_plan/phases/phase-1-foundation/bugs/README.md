@@ -5,9 +5,14 @@ This directory contains bug reports for issues encountered during Phase 1 Founda
 ## Directory Structure
 
 - `resolved/` - Resolved and closed bug reports
+- `security-issues/` - Security vulnerability reports (excluded from git)
 - Active bugs remain in the root bugs directory
 
 ## Bug Reports
+
+### Active Issues
+
+No active bug reports at this time.
 
 ### Resolved Issues
 
@@ -43,42 +48,39 @@ All resolved bugs have been moved to the `resolved/` directory:
    - **Resolution:** Delete and recreate frontend directory with clean create-react-app initialization
    - **Date Resolved:** 2026-03-13
 
-6. **[#007 - Frontend Dockerfile User Creation Error](resolved/007-frontend-dockerfile-user-creation-error.md)** 🟢
+6. **[#006 - Missing Dockerfile Documentation](resolved/006-missing-dockerfile-documentation.md)** 🟢
+   - **Severity:** High | **Priority:** P1
+   - **Summary:** Setup guide references Dockerfiles but doesn't provide instructions to create them
+   - **Resolution:** Added comprehensive Dockerfile creation instructions to setup guide
+   - **Date Resolved:** 2026-03-13
+
+7. **[#007 - Frontend Dockerfile User Creation Error](resolved/007-frontend-dockerfile-user-creation-error.md)** 🟢
    - **Severity:** High | **Priority:** P1
    - **Summary:** Frontend Docker build fails due to incorrect Alpine Linux adduser syntax
    - **Resolution:** Updated Dockerfile to use Alpine-compatible adduser flags (-S instead of -D -u)
    - **Date Resolved:** 2026-03-13
 
-7. **[#008 - Missing NGINX Configuration Files](resolved/008-missing-nginx-configuration-files.md)** 🟢
+8. **[#008 - Missing NGINX Configuration Files](resolved/008-missing-nginx-configuration-files.md)** 🟢
    - **Severity:** High | **Priority:** P1
    - **Summary:** NGINX container fails to start because configuration files are missing
    - **Resolution:** Created nginx.conf and conf.d/default.conf with complete reverse proxy configuration
    - **Date Resolved:** 2026-03-13
 
-8. **[#009 - Django Settings Module Mismatch](resolved/009-django-settings-module-mismatch.md)** 🟢
+9. **[#009 - Django Settings Module Mismatch](resolved/009-django-settings-module-mismatch.md)** 🟢
    - **Severity:** High | **Priority:** P1
    - **Summary:** Backend container restarts continuously due to settings module import error
    - **Resolution:** Changed docker-compose.yml to use config.settings instead of config.settings.development
    - **Date Resolved:** 2026-03-13
 
-### Active Issues
-
-1. **[#006 - Missing Dockerfile Documentation](006-missing-dockerfile-documentation.md)** 🟡
-   - **Severity:** High | **Priority:** P1
-   - **Summary:** Setup guide references Dockerfiles but doesn't provide instructions to create them
-   - **Status:** In Progress
-   - **Date Reported:** 2026-03-13
-
 ## Bug Statistics
 
 - **Total Bugs:** 9
-- **Resolved:** 8 (89%)
-- **Open:** 1 (11%)
-- **In Progress:** 0
+- **Resolved:** 9 (100%)
+- **Open:** 0 (0%)
 
 ### By Severity
 - **Critical:** 0
-- **High:** 5
+- **High:** 6
 - **Medium:** 3
 - **Low:** 0
 
@@ -88,3 +90,8 @@ All resolved bugs have been moved to the `resolved/` directory:
 - **Frontend Setup:** 2
 - **Documentation:** 2
 - **NGINX Configuration:** 1
+
+## Notes
+
+- Security vulnerability reports are tracked separately in `security-issues/` directory
+- Security issues are excluded from git repository per .gitignore configuration

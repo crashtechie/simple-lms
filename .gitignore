@@ -595,6 +595,9 @@ settings_local.py
 # Local database
 # local.db
 
+# Security bug reports (may contain sensitive information)
+docs/planning/project_plan/phases/phase-1-foundation/bugs/security-issues/
+
 # ============================================================================
 # KEEP THESE FILES (Examples and Templates)
 # ============================================================================
