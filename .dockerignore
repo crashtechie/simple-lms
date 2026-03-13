@@ -1,0 +1,499 @@
+# Simple LMS - Docker Ignore File
+# Optimize Docker builds by excluding unnecessary files
+# Security: Prevent secrets and sensitive data from being copied into images
+
+# ============================================================================
+# SECURITY - CRITICAL: Never include in Docker images
+# ============================================================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+*.der
+secrets/
+secrets.json
+credentials.json
+
+# SSH keys
+id_rsa
+id_rsa.pub
+id_dsa
+id_dsa.pub
+id_ecdsa
+id_ecdsa.pub
+id_ed25519
+id_ed25519.pub
+*.ppk
+
+# SSL/TLS certificates (except examples)
+*.csr
+!example.csr
+
+# Database dumps (may contain PII)
+*.sql
+*.dump
+*.backup
+*.bak
+backup/
+dumps/
+
+# Encryption keys
+encryption_key
+*.aes
+*.gpg
+!*.gpg.example
+
+# API keys and tokens
+.api_keys
+api_keys.txt
+tokens.txt
+
+# ============================================================================
+# VERSION CONTROL
+# ============================================================================
+
+.git/
+.gitignore
+.gitattributes
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+
+# Git files
+*.git
+.git*
+
+# ============================================================================
+# DOCUMENTATION (not needed in runtime)
+# ============================================================================
+
+# Documentation files
+README.md
+CONTRIBUTING.md
+CHANGELOG.md
+LICENSE
+CODE_OF_CONDUCT.md
+SECURITY.md
+
+# Documentation directories
+docs/
+documentation/
+wiki/
+
+# Markdown files (except if needed for app)
+*.md
+!application/**/*.md
+
+# ============================================================================
+# DEVELOPMENT FILES
+# ============================================================================
+
+# Docker files (don't include in image)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Development scripts
+scripts/dev/
+scripts/local/
+Makefile
+makefile
+
+# ============================================================================
+# PYTHON / DJANGO
+# ============================================================================
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+pythonenv*/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+test-results/
+test-reports/
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre
+.pyre/
+
+# pytype
+.pytype/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Static files (should be collected during build)
+staticfiles/
+static_root/
+
+# Media files (should be in volumes or external storage)
+media/
+
+# ============================================================================
+# NODE.JS / REACT
+# ============================================================================
+
+# Dependencies (will be installed in container)
+node_modules/
+jspm_packages/
+bower_components/
+
+# npm/yarn cache
+.npm/
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Testing
+coverage/
+.nyc_output/
+
+# Build artifacts (will be built in container)
+build/
+dist/
+.next/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Optional caches
+.eslintcache
+.stylelintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Parcel cache
+.parcel-cache/
+
+# Next.js
+.next/
+out/
+
+# Gatsby
+.cache/
+public/
+
+# ============================================================================
+# IDE / EDITORS
+# ============================================================================
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.netrwhist
+Session.vim
+Sessionx.vim
+
+# Emacs
+*~
+\#*\#
+.emacs.desktop
+.emacs.desktop.lock
+*.elc
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# NetBeans
+nbproject/
+
+# ============================================================================
+# OPERATING SYSTEMS
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# LOGS AND MONITORING
+# ============================================================================
+
+# Log files
+*.log
+logs/
+log/
+*.log.*
+
+# Monitoring
+*.prof
+*.hprof
+*.trace
+
+# ============================================================================
+# TESTING
+# ============================================================================
+
+# Test artifacts
+test-results/
+test-reports/
+screenshots/
+videos/
+
+# Playwright
+playwright-report/
+playwright/.cache/
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+
+# ============================================================================
+# DATABASE
+# ============================================================================
+
+# Database files (should be in volumes)
+*.db
+*.sqlite
+*.sqlite3
+*.pgdata
+pgdata/
+postgres-data/
+
+# Redis
+dump.rdb
+
+# ============================================================================
+# KIRO AI ASSISTANT
+# ============================================================================
+
+# Kiro directories (not needed in production)
+.kiro/
+
+# ============================================================================
+# CI/CD
+# ============================================================================
+
+# CI/CD configuration
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+azure-pipelines.yml
+bitbucket-pipelines.yml
+.drone.yml
+Jenkinsfile
+
+# ============================================================================
+# SECURITY SCANNING
+# ============================================================================
+
+# Security scan results
+.snyk
+trivy-cache/
+dependency-check-report.*
+
+# ============================================================================
+# TEMPORARY FILES
+# ============================================================================
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.swp
+*.swo
+
+# ============================================================================
+# BUILD ARTIFACTS (not needed in final image)
+# ============================================================================
+
+# Compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.out
+*.app
+
+# Archives
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# ============================================================================
+# PROJECT SPECIFIC
+# ============================================================================
+
+# Local development files
+docker-compose.local.yml
+docker-compose.override.yml
+settings_local.py
+local.config
+local_config.py
+
+# Development scripts
+scripts/dev/
+scripts/local/
+
+# Planning and design documents (not needed in runtime)
+docs/planning/
+docs/design/
+docs/governance/
+
+# ============================================================================
+# PERFORMANCE
+# ============================================================================
+
+# Large files that slow down builds
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+
+# Large datasets
+datasets/
+data/raw/
+data/processed/
+
+# ============================================================================
+# KEEP THESE FILES (if needed for runtime)
+# ============================================================================
+
+# Keep requirements files
+!requirements.txt
+!requirements/*.txt
+!package.json
+!package-lock.json
+!yarn.lock
+
+# Keep configuration examples
+!.env.example
+!config.example.json
+
+# Keep application code
+!application/
+
+# Keep necessary static files
+!application/frontend/public/
+!application/backend/static/
+
+# ============================================================================
+# OPTIMIZATION NOTES
+# ============================================================================
+
+# This .dockerignore file is designed to:
+# 1. Exclude all development and testing files
+# 2. Prevent secrets and credentials from entering images
+# 3. Reduce image size by excluding unnecessary files
+# 4. Speed up Docker builds by reducing context size
+# 5. Improve security by excluding sensitive data
+
+# Best practices:
+# - Keep images minimal (only runtime dependencies)
+# - Use multi-stage builds for smaller final images
+# - Never include secrets in images (use environment variables)
+# - Regularly review and update this file
+# - Test builds to ensure necessary files are included
+
+# ============================================================================
+# END OF .dockerignore
+# ============================================================================

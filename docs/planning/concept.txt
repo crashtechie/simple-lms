@@ -1,0 +1,28 @@
+The concept of this project is to make a Open Simple Learning Management System that has the following features:
+- Support Security first and test driven development principles
+- Adhere to least Responsibility needed to complete tasks
+- Integrate with multiple Single-Sign On solutions
+- Allow program administrators to manage programs and term structures
+- Allow program and course administrators to create course content and provision course
+- Allow system administrators to manage access controls
+- Support RestAPI,GraphAPI, and SoapAPI standards
+- Comply with current FERPA and WCAG 2.2 Standards
+- Utilize Micro Architecture and Single Responsibility Models.
+- Support rapid roll back protocols
+- Adhere to ITIL, ISO, and COBIT standards
+- Follow Software Development Life Cycle and Testing Best Practices
+- Integrate with Third Party Vendor systems to deliver course content
+- Provide industry standard error messages to system administrators, and generalized error messages to non-technical staff/students
+- Utilize feature flags to turn on or off features.
+- Utilize semantic versioning
+- Utilize GitHub development and CI/CD Pipeline
+- Utilize Docker containers (Docker Engine and/or Docker Compose) for stabilized development enviroment with conatiner versioning tags.
+- Follow Open Standards for development
+
+Prefered Technologies
+- NGINX web server 1.28.x
+- React Frontend 19.x
+- Django 6.2.x
+- PostreSQL 17.x
+- Docker Engine 29.x.x
+- Docker Compose 5.x.x

@@ -1,0 +1,108 @@
+services:
+  # Development container with all tools
+  devcontainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # Mount workspace
+      - ..:/workspace:cached
+      
+      # Mount Docker socket for Docker-in-Docker
+      - /var/run/docker.sock:/var/run/docker.sock
+      
+      # Persist bash history
+      - devcontainer-bashhistory:/commandhistory
+      
+      # Persist Python packages
+      - devcontainer-python-packages:/usr/local/lib/python3.11/site-packages
+      
+      # Persist Node modules (global)
+      - devcontainer-node-modules:/usr/local/lib/node_modules
+    
+    # Keep container running
+    command: sleep infinity
+    
+    # Network mode
+    network_mode: service:postgres
+    
+    # Load environment variables from .env file
+    env_file:
+      - ../.env
+    
+    # Environment variables (can override .env if needed)
+    environment:
+      # Python
+      PYTHONUNBUFFERED: 1
+      PYTHONDONTWRITEBYTECODE: 1
+      
+      # Development
+      DEVELOPMENT: "True"
+    
+    # Depends on
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    
+    # Load environment variables from .env file
+    env_file:
+      - ../.env
+    
+    # Environment variables (can override .env if needed)
+    environment:
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command:
+      - "postgres"
+      - "-c"
+      - "max_connections=200"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "effective_cache_size=1GB"
+      - "-c"
+      - "maintenance_work_mem=64MB"
+      - "-c"
+      - "checkpoint_completion_target=0.9"
+      - "-c"
+      - "wal_buffers=16MB"
+      - "-c"
+      - "default_statistics_target=100"
+      - "-c"
+      - "random_page_cost=1.1"
+      - "-c"
+      - "effective_io_concurrency=200"
+      - "-c"
+      - "work_mem=1310kB"
+      - "-c"
+      - "min_wal_size=1GB"
+      - "-c"
+      - "max_wal_size=4GB"
+      - "-c"
+      - "log_statement=all"
+      - "-c"
+      - "log_duration=on"
+
+volumes:
+  postgres-data:
+    name: simple-lms-postgres-data
+  devcontainer-bashhistory:
+    name: simple-lms-devcontainer-bashhistory
+  devcontainer-python-packages:
+    name: simple-lms-devcontainer-python-packages
+  devcontainer-node-modules:
+    name: simple-lms-devcontainer-node-modules
